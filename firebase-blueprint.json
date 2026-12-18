@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Citizen or staff profile with role permissions and preferences. PII isolated to owner and Super Admin.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["citizen", "officer", "field_worker", "super_admin"] },
+        "department": { "type": "string", "maxLength": 80 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "ward": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 200 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "emailAlerts": { "type": "boolean" },
+        "smsAlerts": { "type": "boolean" },
+        "officerMessages": { "type": "boolean" },
+        "resolutionUploads": { "type": "boolean" },
+        "compactDensity": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "department", "emailAlerts", "smsAlerts", "officerMessages", "resolutionUploads", "compactDensity", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authoritative Super Admin grant document keyed by UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "grantedAt"]
+    },
+    "StaffDirectoryEntry": {
+      "title": "StaffDirectoryEntry",
+      "description": "Non-PII directory of municipal Officers and Field Workers for routing and assignment.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["officer", "field_worker", "super_admin"] },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "department", "active", "updatedAt"]
+    },
+    "Counter": {
+      "title": "Counter",
+      "description": "Monotonic sequence counter for unique complaint IDs.",
+      "type": "object",
+      "properties": {
+        "lastNumber": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lastNumber", "updatedAt"]
+    },
+    "Complaint": {
+      "title": "Complaint",
+      "description": "Shared civic complaint tracked across Citizen, Officer, Field Worker, and Super Admin portals.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "referenceCode": { "type": "string", "maxLength": 24, "pattern": "^#CIVX[0-9]{4}-[0-9]{4,6}$" },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "category": { "type": "string", "enum": ["Roads & Infrastructure", "Street Lighting", "Water & Drainage", "Sanitation & Waste", "Public Safety", "Revenue & Land", "Parks & Trees", "Other"] },
+        "department": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "placeId": { "type": "string", "maxLength": 160 },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "status": { "type": "string", "enum": ["Registered", "Under Review", "In Progress", "Evidence Uploaded", "Escalated", "Resolved", "Rejected", "Info Requested"] },
+        "stageIndex": { "type": "integer" },
+        "stageProgress": { "type": "integer" },
+        "assignedOfficerId": { "type": "string", "maxLength": 128 },
+        "assignedOfficerName": { "type": "string", "maxLength": 80 },
+        "assignedFieldWorkerId": { "type": "string", "maxLength": 128 },
+        "assignedFieldWorkerName": { "type": "string", "maxLength": 80 },
+        "statusSummary": { "type": "string", "maxLength": 280 },
+        "resolutionRemarks": { "type": "string", "maxLength": 1200 },
+        "evidenceCount": { "type": "integer" },
+        "expectedResolutionDate": { "type": "string", "maxLength": 40 },
+        "resolutionDays": { "type": "number" },
+        "isTrackedOnHome": { "type": "boolean" },
+        "citizenRating": { "type": "integer" },
+        "citizenFeedback": { "type": "string", "maxLength": 600 },
+        "feedbackAt": { "type": "string", "format": "date-time" },
+        "escalatedAt": { "type": "string", "format": "date-time" },
+        "originalPhotoURL": { "type": "string", "maxLength": 1000 },
+        "originalPhotoName": { "type": "string", "maxLength": 160 },
+        "citizenVerificationStatus": { "type": "string", "enum": ["pending", "verified", "reopen_requested"] },
+        "citizenVerificationNote": { "type": "string", "maxLength": 600 },
+        "citizenVerifiedAt": { "type": "string", "format": "date-time" },
+        "reopenCount": { "type": "integer" },
+        "reminderSentAt": { "type": "string", "format": "date-time" },
+        "autoEscalatedAt": { "type": "string", "format": "date-time" },
+        "escalationLevel": { "type": "integer" },
+        "aiAnalysis": { "type": "object", "description": "Non-secret Cloudflare Workers AI vision analysis metadata saved with the complaint." },
+        "registeredAt": { "type": "string", "format": "date-time" },
+        "reviewAcceptedAt": { "type": "string", "format": "date-time" },
+        "inProgressAt": { "type": "string", "format": "date-time" },
+        "evidenceUploadedAt": { "type": "string", "format": "date-time" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "referenceCode", "title", "description", "category", "department", "location", "priority", "status", "stageIndex", "stageProgress", "assignedOfficerId", "assignedOfficerName", "assignedFieldWorkerId", "assignedFieldWorkerName", "statusSummary", "resolutionRemarks", "evidenceCount", "expectedResolutionDate", "resolutionDays", "isTrackedOnHome", "registeredAt", "createdAt", "updatedAt"]
+    },
+    "ComplaintEvidence": {
+      "title": "ComplaintEvidence",
+      "description": "Resolution evidence file stored securely in Firebase Storage and linked to a complaint ID.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "complaintRef": { "type": "string", "maxLength": 24 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 100 },
+        "fileSizeBytes": { "type": "integer" },
+        "storagePath": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "downloadURL": { "type": "string", "minLength": 8, "maxLength": 1000 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "uploadedByUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "uploadedByName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "uploadedByRole": { "type": "string", "enum": ["officer", "field_worker", "super_admin", "citizen"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["complaintId", "complaintRef", "fileName", "mimeType", "fileSizeBytes", "storagePath", "downloadURL", "caption", "uploadedByUid", "uploadedByName", "uploadedByRole", "createdAt"]
+    },
+    "ComplaintUpdate": {
+      "title": "ComplaintUpdate",
+      "description": "Immutable audit remark posted by citizen, officer, field worker, admin, or system.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "authorRole": { "type": "string", "enum": ["Citizen", "Officer", "Field Worker", "Super Admin", "System"] },
+        "note": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "entryType": { "type": "string", "enum": ["comment", "status_change", "evidence", "assignment", "system"] },
+        "statusTag": { "type": "string", "enum": ["Registered", "Under Review", "In Progress", "Evidence Uploaded", "Escalated", "Resolved", "Rejected", "Info Requested"] },
+        "storagePath": { "type": "string", "maxLength": 300 },
+        "attachmentURL": { "type": "string", "maxLength": 1000 },
+        "attachmentName": { "type": "string", "maxLength": 160 },
+        "attachmentMimeType": { "type": "string", "maxLength": 100 },
+        "attachmentSizeBytes": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["complaintId", "authorUid", "authorName", "authorRole", "note", "createdAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "User-specific notification delivered only to the concerned recipient.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "department": { "type": "string", "maxLength": 80 },
+        "complaintId": { "type": "string", "maxLength": 128 },
+        "complaintRef": { "type": "string", "maxLength": 24 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 280 },
+        "type": { "type": "string", "enum": ["registered", "assigned", "review", "in_progress", "evidence", "resolved", "rejected", "info_requested", "info_submitted", "escalated", "task_assigned", "deadline"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "senderUid", "senderLabel", "department", "complaintId", "complaintRef", "message", "type", "read", "createdAt", "updatedAt"]
+    },
+    "ActivityItem": {
+      "title": "ActivityItem",
+      "description": "Audit activity record visible only to concerned users and Super Admins.",
+      "type": "object",
+      "properties": {
+        "complaintId": { "type": "string", "maxLength": 128 },
+        "complaintRef": { "type": "string", "maxLength": 24 },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "actionType": { "type": "string", "enum": ["registered", "assigned", "status_changed", "evidence_uploaded", "resolved", "info_requested", "rejected", "remark", "support"] },
+        "visibleToUids": { "type": "array", "description": "Bounded array (max 6) of authorized UIDs." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["complaintId", "complaintRef", "actorUid", "actorName", "label", "actionType", "visibleToUids", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support inquiry linked to a citizen account and optional complaint reference.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "subject": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Complaint Delay", "Technical Issue", "Officer Escalation", "Document Upload", "General Inquiry"] },
+        "complaintRef": { "type": "string", "maxLength": 24 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["Open", "In Review", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "ownerName", "subject", "category", "complaintRef", "message", "status", "createdAt", "updatedAt"]
+    },
+    "PublicIssuePoint": {
+      "title": "PublicIssuePoint",
+      "description": "Anonymized location-fuzzed civic issue coordinate for community density heatmaps. Strictly contains zero citizen PII.",
+      "type": "object",
+      "properties": {
+        "category": { "type": "string", "enum": ["Roads & Infrastructure", "Street Lighting", "Water & Drainage", "Sanitation & Waste", "Public Safety", "Revenue & Land", "Parks & Trees", "Other"] },
+        "statusBucket": { "type": "string", "enum": ["active", "escalated", "resolved"] },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Urgent"] },
+        "latRounded": { "type": "number" },
+        "lngRounded": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["category", "statusBucket", "priority", "latRounded", "lngRounded", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles with RBAC role field."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Super Admin role markers."
+    },
+    "/staffDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/StaffDirectoryEntry" },
+      "description": "Non-PII directory of Officers and Field Workers."
+    },
+    "/meta/{docId}": {
+      "schema": { "$ref": "#/entities/Counter" },
+      "description": "System sequence counter for complaint reference codes."
+    },
+    "/complaints/{complaintId}": {
+      "schema": { "$ref": "#/entities/Complaint" },
+      "description": "Shared complaints collection accessible to owner, assigned officer, assigned field worker, and super admin."
+    },
+    "/complaints/{complaintId}/evidence/{evidenceId}": {
+      "schema": { "$ref": "#/entities/ComplaintEvidence" },
+      "description": "Uploaded resolution evidence files attached to a complaint."
+    },
+    "/complaints/{complaintId}/updates/{updateId}": {
+      "schema": { "$ref": "#/entities/ComplaintUpdate" },
+      "description": "Audit remarks and progress updates for a complaint."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/NotificationItem" },
+      "description": "Targeted user-specific notifications."
+    },
+    "/activities/{activityId}": {
+      "schema": { "$ref": "#/entities/ActivityItem" },
+      "description": "Audit trail records scoped to authorized users."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Support inquiries owned by citizen or managed by super admin."
+    },
+    "/publicIssuePoints/{pointId}": {
+      "schema": { "$ref": "#/entities/PublicIssuePoint" },
+      "description": "Anonymized location-fuzzed civic issue points for public community heatmap visualization."
+    }
+  }
+}

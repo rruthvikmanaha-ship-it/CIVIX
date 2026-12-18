@@ -1,0 +1,10 @@
+{
+  "name": "Remix CIVIX — Smart Civic Platform",
+  "description": "Citizen complaint tracking dashboard for filing civic issues, monitoring officer review progress, receiving real-time notifications, managing cases, and contacting municipal support.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

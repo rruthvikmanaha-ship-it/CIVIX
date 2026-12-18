@@ -1,0 +1,294 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-civix-bg: #f5f3fa;
+  --color-civix-surface: #ffffff;
+  --color-civix-ink: #1b1734;
+  --color-civix-muted: #5e5878;
+  --color-civix-purple: #5b32b8;
+  --color-civix-soft: #f2eef9;
+  --color-civix-border: #e5e0f0;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-civix-ink);
+  background: linear-gradient(180deg, #f7f5fc 0%, #f2eff8 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+html.dark body {
+  color: #ede9f8;
+  background: linear-gradient(180deg, #0e0b1a 0%, #131024 100%);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Institutional flat-elevated surface with hairline border */
+.civix-card {
+  background: #ffffff;
+  border: 1px solid #e6e1f1;
+  box-shadow:
+    0 1px 2px rgba(27, 23, 52, 0.04),
+    0 4px 14px -8px rgba(45, 28, 92, 0.08);
+}
+
+html.dark .civix-card {
+  background: #1a162e;
+  border-color: #2d264a;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 6px 18px -10px rgba(0, 0, 0, 0.45);
+}
+
+.civix-sidebar {
+  background: #ffffff;
+  border: 1px solid #e6e1f1;
+  box-shadow:
+    0 1px 2px rgba(27, 23, 52, 0.04),
+    0 6px 18px -10px rgba(45, 28, 92, 0.08);
+}
+
+html.dark .civix-sidebar {
+  background: #171329;
+  border-color: #2d264a;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 8px 22px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* Restrained active navigation without glowing neon shadows */
+.civix-nav-active {
+  background: linear-gradient(95deg, #6439c4 0%, #5228ab 100%);
+  box-shadow: 0 2px 6px rgba(82, 40, 171, 0.22);
+}
+
+/* Subtle institutional pastel support card */
+.civix-help-card {
+  background: linear-gradient(135deg, #f3ecfc 0%, #f8ebf6 100%);
+  border: 1px solid #e3d6f3;
+  box-shadow:
+    0 1px 2px rgba(27, 23, 52, 0.04),
+    0 4px 14px -8px rgba(45, 28, 92, 0.08);
+}
+
+html.dark .civix-help-card {
+  background: linear-gradient(135deg, #211a3a 0%, #2a1834 100%);
+  border-color: #3a2e5f;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.35),
+    0 6px 18px -10px rgba(0, 0, 0, 0.45);
+}
+
+/* High-contrast readable adaptation of purple dashboard surfaces in dark mode */
+html.dark .civix-theme-surface {
+  background-color: #1f1a36;
+  border-color: #312952;
+  color: #ede9f8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(91, 50, 184, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(91, 50, 184, 0.32);
+}
+
+/* -------------------------------------------------------------------------
+   CIVIX 10-Second Animated Launch Splash (compositor-only transform/opacity)
+   ------------------------------------------------------------------------- */
+@keyframes civix-logo-enter-float {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.84);
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.03);
+  }
+  16% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+  }
+  33% {
+    opacity: 1;
+    transform: translateY(-7px) scale(1.045);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px) scale(0.99);
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.05);
+  }
+  83% {
+    opacity: 1;
+    transform: translateY(1px) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-3px) scale(1.02);
+  }
+}
+
+@keyframes civix-orbit-cw {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes civix-orbit-ccw {
+  0% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+}
+
+@keyframes civix-ripple-wave {
+  0% {
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(0.72);
+  }
+  70% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.62);
+  }
+}
+
+@keyframes civix-aurora-drift {
+  0% {
+    transform: translate(-6%, -4%) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate(6%, 5%) scale(1.12);
+    opacity: 0.78;
+  }
+  100% {
+    transform: translate(-6%, -4%) scale(1);
+    opacity: 0.55;
+  }
+}
+
+@keyframes civix-progress-fill {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes civix-sheen-sweep {
+  0%, 100% {
+    transform: translateX(-140%) skewX(-20deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.5;
+  }
+  45% {
+    transform: translateX(240%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.civix-splash-bg {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 42%, rgba(37, 99, 235, 0.55) 0%, rgba(12, 42, 108, 0.12) 55%, rgba(5, 19, 54, 0) 100%),
+    linear-gradient(155deg, #05163a 0%, #0a2d75 45%, #11419f 72%, #071e50 100%);
+}
+
+.civix-splash-grid {
+  background-image:
+    linear-gradient(to right, rgba(191, 219, 254, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(191, 219, 254, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.civix-splash-logo-img {
+  filter: grayscale(1) brightness(1.06) contrast(2.35) invert(1);
+  mix-blend-mode: screen;
+  animation: civix-logo-enter-float 10s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.civix-orbit-cw {
+  animation: civix-orbit-cw 18s linear infinite;
+}
+
+.civix-orbit-ccw {
+  animation: civix-orbit-ccw 24s linear infinite;
+}
+
+.civix-ripple-1 {
+  animation: civix-ripple-wave 3.4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.civix-ripple-2 {
+  animation: civix-ripple-wave 3.4s cubic-bezier(0.16, 1, 0.3, 1) 1.7s infinite;
+}
+
+.civix-aurora-a {
+  animation: civix-aurora-drift 9s ease-in-out infinite;
+}
+
+.civix-aurora-b {
+  animation: civix-aurora-drift 11s ease-in-out reverse infinite;
+}
+
+.civix-progress-bar {
+  transform-origin: left center;
+  animation: civix-progress-fill 10s linear forwards;
+}
+
+.civix-sheen {
+  animation: civix-sheen-sweep 3.8s ease-in-out infinite;
+}
+
